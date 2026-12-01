@@ -1,1 +1,23 @@
-c file
+#include <Arduino.h>
+
+const int LED_PIN = 23;
+const int BUTTON_PIN = 22;
+
+bool ledState = false;
+bool lastButton = LOW;
+
+void setup() {
+  pinMode(LED_PIN, OUTPUT);
+  pinMode(BUTTON_PIN, INPUT_PULLDOWN);
+}
+
+void loop() {
+  bool button = digitalRead(BUTTON_PIN);
+
+  if (button == HIGH && lastButton == LOW) {  
+    ledState = !ledState;
+    digitalWrite(LED_PIN, ledState);
+    delay(150);                               
+  }
+  lastButton = button;
+}
